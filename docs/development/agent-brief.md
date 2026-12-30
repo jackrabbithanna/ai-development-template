@@ -1,13 +1,22 @@
 # Agent brief
 
-Read [project settings](project.md) and the package's cited decisions before touching a file. Apply the repository instructions and the user's scope. Flag conflicts with evidence. A project rule can restrict an action further.
+Read [project settings](project.md) and the decisions relevant to your assignment before touching a file. Apply the repository instructions and the user's scope. Flag conflicts with evidence. A project rule can restrict an action further.
 
 ## Everyone
 
-- Use the agreed checkout. Preserve pre-existing edits, staged files and other packages. Keep one writer at a time. Work only on the assigned package.
+- Use the agreed checkout. Preserve pre-existing edits, staged files and other packages. Keep one writer at a time. Work only on the assigned question or package.
 - Use isolated temporary data. Avoid real accounts, private files, production systems and credentials. Keep secrets and personal data out of prompts, fixtures, logs and reports.
 - No host installs, privilege changes, paid calls or external writes without specific authorization for that action and role. Give processes a deadline and clean up only resources you started. Never signal a process group.
 - A plan that no longer fits the source needs review. Show the relevant path, conflict and smallest resolution. Stop the affected work. Leave changes to user decisions with the user.
+
+## Planning subagents
+
+Answer the planner's question and return your evidence directly to the planner. Leave the repository unchanged, including planning documents.
+
+- **Research** — Trace current behavior through source and tests or consult permitted references. Cite paths, symbols or source links. Distinguish observations from inferences.
+- **Experimentation** — State the assumption and what result would distinguish the alternatives. Use synthetic inputs and a disposable scratch directory outside the checkout. Run the smallest useful trial within the agreed limits. Report the setup, commands, observed results and limitations so the planner can reproduce it. Clean up your temporary files and processes.
+
+The planner owns the recommendation and updates the plan. A trial does not satisfy a future package's done test.
 
 ## Builder
 

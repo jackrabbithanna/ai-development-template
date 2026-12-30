@@ -23,8 +23,10 @@ project root. Make changes only to the development documents during setup.
 3. Fill project.md with verified facts and dated decisions. Replace example
    guidance with this project's actual rules. Record runnable commands,
    expected results, time limits and any extra checks triggered by specific
-   changes. Keep one authority for the check policy here. Leave unknowns
-   explicit. Do not assume a tool, a remote, a paid service or a test suite.
+   changes. Record any builder and reviewer model preferences separately.
+   Use the tool default for each role without a preference. Keep one
+   authority for the check policy here. Leave unknowns explicit. Do not
+   assume a tool, a remote, a paid service or a test suite.
 
 4. Map the important paths and constraints in source-map.md. Establish the
    initial baseline in baseline.md using safe, available checks within the

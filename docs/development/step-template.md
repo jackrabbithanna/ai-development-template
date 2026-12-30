@@ -14,6 +14,10 @@ Describe who needs this, what they do today, the result they want and one observ
 
 Trace a real example through entry points, data and tests. Link the files, relevant design sections and experiments. Separate observations from assumptions. For a new project, name what needs to exist first.
 
+## Research and experiments
+
+_Optional. For each question worth recording, summarize the evidence, cite sources or give reproducible trial steps, state any limits and explain how the finding affected the plan._
+
 ## Decisions and open questions
 
 | Date | Question | Decision or recommendation and reason | Who decided or what is still open |
@@ -25,13 +29,16 @@ Walk through the expected behavior and a failure path. Explain the implementatio
 
 ## Packages in build order
 
+_Use the [size criteria](README.md#package-sizes) to estimate every WP as S, M or L. Give checkpoints a dash._
+
 | ID | Working result | Needs | Size | State |
 | --- | --- | --- | --- | --- |
 | [WP-01](#wp-01) | First independently verifiable change | None | S | planned |
 | [Stop and look A](#stop-and-look-a) | Decision to make before continuing | WP-01 | — | pending |
 | [WP-02](#wp-02) | Integrated result and final checks | WP-01, A | M | planned |
 
-**Why this order** — Explain dependencies and any independent work. S is a focused change, M crosses a few related files and L needs an independent review. Split work when a package cannot leave a usable result.  
+**Why this order** — Explain dependencies and any independent work.
+
 **Rules for all packages** — Step-specific constraints and links to applicable decisions. Use the [project check policy](project.md#how-checks-run).
 
 ### WP-01
@@ -43,7 +50,9 @@ Walk through the expected behavior and a failure path. Explain the implementatio
 **Prove** — Cases to write, named check triggers and broader coverage left to others.  
 **Done when** — A runnable command or reproducible action with its expected result.
 
-**As built** — After review, add the date, revision or snapshot, meaningful differences, findings and fixes, and a reference to the verification record.
+**Review focus** — For L, explain the risk, why the work stays together and what the independent reviewer should check. For S or M, note any reason to request an extra review.
+
+**As built** — Record the date, revision or snapshot, meaningful differences, any split and results by part, reviews performed, findings and fixes, and a reference to the verification record.
 
 ### WP-02
 

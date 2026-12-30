@@ -37,12 +37,25 @@ The planner recommends a design, asks questions and writes `docs/development/ste
 
 **3. [Build the selected packages](docs/development/builder-start-prompt.txt) in a fresh session.**
 
+Copy the planner's suggested message or fill in `THIS RUN` yourself. Keep the saved prompt reusable by editing the copy you send to the lead.
+
 ```text
-Follow docs/development/builder-start-prompt.txt as lead. Build step 1
-from WP-01 through WP-03 in table order, then stop.
+Follow docs/development/builder-start-prompt.txt as lead.
+
+THIS RUN
+- Done: Step 1, WP-01.
+- Build: Step 1, WP-03 only. Then stop at checkpoint A.
+- Plan: docs/development/step-1.md
+- Branch: step-1, already checked out
+- MR/PR: !42
+- Builder model: default
+- Reviewer model: default
+- Run limits: Local tests only
 ```
 
-Use the actual package IDs from your plan. To run an entire step, say **Build step 1 through its next stop and look, or to completion if there is no stop.** To pick up paused work, give your feedback and ask the lead to resume from the handoff through a named package.
+Replace the sample values with yours. Set `Builder model` and `Reviewer model` independently using IDs or aliases your tool accepts. For each role, `default` uses the project setting or the tool's default. Use `none` if there is no MR or PR.
+
+For a range, write `Step 1, WP-01 through WP-03. Then stop.` For an entire step, write `Build step 1 through its next stop and look, or to completion if there is no stop.`
 
 ## Recommended first run
 
@@ -51,6 +64,7 @@ Start with something you can try after one or two packages. Put a **stop and loo
 - Keep IDs stable. Table order decides what gets built next.
 - Keep package status and the handoff on the step page. The [index](docs/development/README.md) links steps, the [baseline](docs/development/baseline.md) records evidence and the [source map](docs/development/source-map.md) explains where to work.
 - Keep project-specific permissions, commands and CI rules in [project.md](docs/development/project.md). Only the step and scope need to change between routine build requests.
-- Use a separate builder for each package. The [lead](docs/development/lead-prompt.md) reviews the actual changes. If the tool cannot launch agents, use a second session for the builder and relay its report. Large packages also get a fresh read-only review.
+- The planner [estimates every package](docs/development/README.md#package-sizes) as S, M or L. The [lead](docs/development/lead-prompt.md) reviews every change and can request a fresh read-only review for S and M. L always gets an independent review, even when the lead splits it into two working parts.
+- If the tool cannot launch agents, use separate sessions for the builder and any independent reviewer. Relay their reports to the lead.
 
 Everything needed after installation lives in the copied folder. There is no runtime dependency on this directory.

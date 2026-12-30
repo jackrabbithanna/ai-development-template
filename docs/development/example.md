@@ -48,7 +48,7 @@ The first draft combined the query and the CLI. The split added WP-03 after WP-0
 **Prove** — Closed tasks before open ones, tied dates, fewer than N results and an omitted limit. No extra triggers. Full suite at WP-02.  
 **Done when** — `python -m unittest tests.test_query` shows limited results equal the first N of the corresponding unlimited query.
 
-**As built** — 2026-03-06, working tree. Review caught a slice before filtering. Moved it after the sort and added a regression case. Baseline entry for WP-01 records 8 passing tests.
+**As built** — 2026-03-06, working tree. The lead caught a slice before filtering. The builder moved it after the sort and added a regression case. Baseline entry for WP-01 records 8 passing tests.
 
 ### WP-03
 
@@ -59,7 +59,9 @@ The first draft combined the query and the CLI. The split added WP-03 after WP-0
 **Prove** — Check omitted, valid, zero, negative and nonnumeric input. The `help` trigger checks the command reference. Full suite at WP-02.  
 **Done when** — In the fixture below, `tasks list --open --limit 2` prints B and C. Invalid input writes an error to stderr, returns 2 and never reads storage.
 
-**As built** — 2026-03-06, working tree. The parser helper already rejected zero. The lead checked the error path and help text. Baseline entry for WP-03 records 5 passing command cases and the help check.
+**Review focus** — The parser and query must agree on an omitted limit. Older scripts rely on the default.
+
+**As built** — 2026-03-06, working tree. The lead checked the error path and help text and requested an independent review of script compatibility. The reviewer found no change to output when the flag was omitted. Baseline entry for WP-03 records 5 passing command cases and the help check.
 
 ### WP-02
 

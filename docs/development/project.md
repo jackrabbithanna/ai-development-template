@@ -13,8 +13,11 @@ This file holds the project's standing rules. The [setup prompt](setup-prompt.tx
 
 ## People and agents
 
-Use a lead and a separate builder for every package. Use a fresh read-only reviewer for L packages. Choose models here only if the project requires particular ones. The [agent brief](agent-brief.md) gives the common safeguards. Add project-specific limits here.
+Use a lead and a separate builder for every package. The lead reviews every change. A fresh read-only reviewer is required for L packages and optional for S and M. The [agent brief](agent-brief.md) gives the common safeguards.
 
+- **Builder model** — Tool default.
+- **Reviewer model** — Tool default.
+- **Model requirements** — None. The [run instructions](lead-prompt.md#choose-models-by-role) can override either default independently.
 - **Additional limits** — No extra permissions granted.
 - **Private data, network and paid services** — Use synthetic fixtures and local substitutes. Any exception needs explicit scope, who may use it, a spending limit where relevant and an end condition. Never store credentials here.
 

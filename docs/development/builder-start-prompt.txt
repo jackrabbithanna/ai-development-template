@@ -1,26 +1,42 @@
-Act as the lead for this build. Use a separate builder agent for each work
-package, one at a time. Follow docs/development/lead-prompt.md for every
-package in this run. A request to build the whole step still respects its
-stop-and-look checkpoints.
+Act as the lead for this build. Build one package at a time.
 
 THIS RUN
-Use the step and scope in my message. Accept a whole step, a named package,
-an explicit list, or an inclusive range in the step table's build order.
-For a resume request, read the saved handoff and verify the remaining scope.
-Use any branch, PR, tighter limits and stopping point I supplied. Ask for
-missing scope if unclear. Never guess the next step from the largest ID.
+- Done: [completed steps and work packages, or none]
+- Build: Step [N], WP-[first] through WP-[last]. Then stop.
+- Plan: docs/development/step-[N].md
+- Branch: [branch name and checkout status, or no Git]
+- MR/PR: [merge or pull request URL or number, or none]
+- Builder model: [model ID or alias, or default]
+- Reviewer model: [model ID or alias, or default]
+- Run limits: [additional restrictions or budget, or none]
+
+Follow docs/development/lead-prompt.md for every package in this run.
+Use the values above or the ones I supplied in my message. Treat unfilled
+placeholders as unspecified. Ask if the scope is unclear. Build can name a
+whole step, one package, a list or an inclusive range in table order.
+Always respect pending stop-and-look checkpoints.
 
 Read the repository instructions, then these files in docs/development/
 1. README.md and project.md for the workflow, permissions and checks.
-2. The selected step-N.md in full, including decisions and prior results.
+2. The file named in Plan, in full, including decisions and prior results.
+   If omitted, use the requested step's link in README.md.
 3. agent-brief.md, baseline.md and source-map.md for rules and context.
 4. The cited plan sections and current source for each package.
 
-Confirm approval, prerequisites, branch, working changes and the stopping
-point before editing. Follow project.md for Git actions. Leave changes
-unstaged unless the project has explicitly enabled lead commits. No push
-without configured permission. If the project lacks separate agents,
-prepare the first eligible builder's handoff for a separate session and wait.
+Check Done against the saved handoff and actual changes. Verify the step,
+approval, prerequisites, branch, MR/PR and stopping point before editing.
+Follow project.md for Git actions. Leave changes unstaged unless the project
+has explicitly enabled lead commits. No push without configured permission.
+
+Start a fresh builder subagent for each package using the builder model.
+Review every diff yourself. Use the reviewer model for a fresh, read-only
+reviewer on every L package and whenever you judge it useful on S or M.
+Give the reviewer the plan and changes without the builder's report.
+If delegation is unavailable, prepare the corresponding brief for a
+separate session and wait for its report.
+
+If an L package proves too large, you may split it as described in
+lead-prompt.md. Tell me the split and keep each part usable and testable.
 
 Tell me what will be built and how it will be proved before each package.
 Proceed within the agreed scope. Pause for a conflict, a decision, a failed
