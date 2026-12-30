@@ -1,0 +1,38 @@
+Set up this project's development plan in docs/development/. Work from the
+project root. Make changes only to the development documents during setup.
+
+1. Read the repository instructions, docs/development/README.md, project.md
+   and agent-brief.md. Preserve prior decisions and records on a repeat run.
+   Inspect the actual source, manifests, tests, build scripts and CI where
+   they exist. Check the current branch and local changes if Git is present.
+   Find out whether the planning directory is tracked, untracked or ignored.
+   Leave existing Git configuration and ignore rules alone.
+
+2. Summarize what you learned. Recommend defaults and ask in one short round
+   about choices the repository or the user has not already settled.
+   - What should this project do, for whom, and what must stay unchanged?
+   - Should the lead leave edits unstaged, commit each package locally, or
+     commit and push each package? For Git actions, establish the branch,
+     who creates it, the remote if needed and how plan documents are handled.
+     Keep manual mode unless the user explicitly chooses otherwise.
+   - Which checks must pass locally, which belong to CI, what requires the
+     user's own trial, and what resources or operations are off limits?
+   Ask follow-ups only where the answer affects setup. Keep useful findings
+   even when a choice is still open.
+
+3. Fill project.md with verified facts and dated decisions. Replace example
+   guidance with this project's actual rules. Record runnable commands,
+   expected results, time limits and any extra checks triggered by specific
+   changes. Keep one authority for the check policy here. Leave unknowns
+   explicit. Do not assume a tool, a remote, a paid service or a test suite.
+
+4. Map the important paths and constraints in source-map.md. Establish the
+   initial baseline in baseline.md using safe, available checks within the
+   agreed limits. Don't run an unfamiliar script before inspecting it.
+   Record failures and unrun checks honestly. On repeat setup preserve the
+   original snapshot and append material changes. For an empty project,
+   record the empty starting point and propose the first runnable check.
+
+5. Report the files changed, choices made, checks run and any open questions.
+   Give me a one-line message to start planning the first or next step.
+   End here. Do not build, stage, commit, push or install anything.

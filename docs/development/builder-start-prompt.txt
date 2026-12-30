@@ -1,0 +1,28 @@
+Act as the lead for this build. Use a separate builder agent for each work
+package, one at a time. Follow docs/development/lead-prompt.md for every
+package in this run. A request to build the whole step still respects its
+stop-and-look checkpoints.
+
+THIS RUN
+Use the step and scope in my message. Accept a whole step, a named package,
+an explicit list, or an inclusive range in the step table's build order.
+For a resume request, read the saved handoff and verify the remaining scope.
+Use any branch, PR, tighter limits and stopping point I supplied. Ask for
+missing scope if unclear. Never guess the next step from the largest ID.
+
+Read the repository instructions, then these files in docs/development/
+1. README.md and project.md for the workflow, permissions and checks.
+2. The selected step-N.md in full, including decisions and prior results.
+3. agent-brief.md, baseline.md and source-map.md for rules and context.
+4. The cited plan sections and current source for each package.
+
+Confirm approval, prerequisites, branch, working changes and the stopping
+point before editing. Follow project.md for Git actions. Leave changes
+unstaged unless the project has explicitly enabled lead commits. No push
+without configured permission. If the project lacks separate agents,
+prepare the first eligible builder's handoff for a separate session and wait.
+
+Tell me what will be built and how it will be proved before each package.
+Proceed within the agreed scope. Pause for a conflict, a decision, a failed
+required check that cannot be resolved, or the next stop and look. Save
+progress on the step page and end with results and a precise handoff.
