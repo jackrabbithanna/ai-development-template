@@ -81,7 +81,7 @@ The planning and the lead development sessions each can spawn sub-agents as appr
 
 In my experience lead agents tend to run test suites excessively, which can slow development. I like to limit them to only running tests particular to the package being built, and let full test suite runs be done on remote git CI. As you get packages built with their tests, update your projects planning docs to arrange running tests in a balanced way.
 
-After you build a new steps, have a separate agent session analyze the development workflow and make recommendations based on your feedback for how to improve the development process for your project.
+After you build a few steps, have a separate agent session analyze the development workflow and make recommendations based on your feedback for how to improve the development process for your project.
 
 Don't expect the starter prompts to be final, modify these as needed for your particular project.
 
