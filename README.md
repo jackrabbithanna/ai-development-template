@@ -68,3 +68,15 @@ Start with something you can try after one or two packages. Put a **stop and loo
 - If the tool cannot launch agents, use separate sessions for the builder and any independent reviewer. Relay their reports to the lead.
 
 Everything needed after installation lives in the copied folder. There is no runtime dependency on this directory.
+
+## A Note from the human
+
+I've used variations of this process succesfully in building projects from scratch, and continuing that development.
+
+Do not feel limited to this pattern, its a starting point, and different projects may have different needs.
+
+I tend to have one more more planning agent sessions creating the steps, and then separate lead development sessions.
+
+The planning and the lead development sessions each can spawn sub-agents as appropriate to the step and package.
+
+In my experience lead agents tend to run test suites excessively, which can slow development. I like to limit them to only running tests particular to the package being built, and let full test suite runs be done on remote git CI. As you get packages built with their tests, update your projects planning docs to arrange running tests in a balanced way.
