@@ -83,5 +83,7 @@ In my experience lead agents tend to run test suites excessively, which can slow
 
 After you build a new steps, have a separate agent session analyze the development workflow and make recommendations based on your feedback for how to improve the development process for your project.
 
+Don't expect the starter prompts to be final, modify these as needed for your particular project.
+
 Recursive self improvement in development process will accelerate your work.
 
