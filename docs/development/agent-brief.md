@@ -40,7 +40,7 @@ The planner or lead owns the recommendation and updates the plan. A trial does n
 
 1. Check the existing behavior before editing. Reuse established patterns and keep the project usable after this package.
 2. Implement the assigned behavior and tests. Update affected user documentation, registration and packaging in the same change where needed. Leave unrelated cleanup and later packages alone.
-3. Follow [How checks run](project.md#how-checks-run). Test the observable result, including relevant errors and compatibility. Read the number of tests that ran. **A run that selected no tests proves nothing,** even if it exits successfully.
+3. Follow [How checks run](project.md#how-checks-run). Test the observable result, including relevant errors and compatibility. If you edited an existing test file, run that whole file once after your last edit, because its other tests probably rely on the same behavior. Leave slow files to the wider run and say so. Read the number of tests that ran. **A run that selected no tests proves nothing,** even if it exits successfully.
 4. Finish your edits and stop your processes before reporting. Leave planning records to the lead. Never stage, commit, push, switch branches, stash, reset or change release metadata.
 
 Report the following to the lead.

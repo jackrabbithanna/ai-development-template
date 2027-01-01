@@ -50,7 +50,7 @@ Checks
 
 Write for a session that knows nothing of this one. Point to rules by path so that they stay in one place. Copy in the findings of a map that apply. If the builder cannot read the files, paste them instead.
 
-Start each subagent's description with its role and package, such as `Build WP-07 import preview`, `Review WP-07`, `Fix WP-07` or `Map WP-09`. [Measurement](#measure-the-run) depends on it. While a builder works, prepare the next brief or update the records. Start nothing that edits the source or runs tests.
+Start each subagent's description with its role and package, such as `Build WP-07 import preview`, `Review WP-07`, `Fix WP-07` or `Map WP-09`. [Measurement](#measure-the-run) depends on it. While a builder works, prepare the next brief or update the records. Stay **one brief ahead and no more.** The work in between changes what a later brief relies on, and every brief takes up your context. Start nothing that edits the source or runs tests.
 
 If the builder reports a mismatch, inspect it. Correct a factual detail with a dated note and rebrief. Bring changes to behavior, risk or scope to the user before proceeding.
 
@@ -86,7 +86,7 @@ GIT_INDEX_FILE=SCRATCH/index git diff HEAD > SCRATCH/wp-07.patch
 2. Update the row and handoff. Mark a package `done` only when its proof, review and required checks have passed or the user has explicitly accepted a particular exception. Use `verifying` for outstanding package checks. Track broader end-of-step checks separately.
 3. Add anything the user should decide to [open-points.md](open-points.md), with what you did meanwhile. A question that exists only in a message gets lost.
 4. Follow the configured Git mode. In manual mode leave your changes unstaged. In commit modes inspect status and stage only this package's changes, including plan edits only if configured. Check the staged diff. If unrelated content would be included, pause before committing. Make one commit per package. Start its first line with the WP ID and keep it to about 72 characters. Explain what it does and what it decides in a short body. The full record belongs on the step page.
-5. Push only in configured push mode to the agreed target. Check actual CI results for the relevant revision. Send failures back to a builder by the name of the failing test and review any follow-up change without rewriting history. While checks are pending, continue only with independent work when the project permits it.
+5. Push only in configured push mode to the agreed target. **Watch CI in the background after each push,** so that you are told when it ends. With GitHub that is `gh run watch RUN_ID --exit-status` as a background command. If the tool has no background commands, check before each new package. Check actual CI results for the relevant revision. Read a failure at once and decide whether the code or the test is wrong, but edit only when no builder is at work. Send failures back to a builder by the name of the failing test and review any follow-up change without rewriting history. While checks are pending, continue only with independent work when the project permits it.
 6. Record the revision where available and append later check results to the baseline. Reconcile the package state and handoff with those results. Leave any post-commit plan edits for the configured documentation workflow.
 
 ## Measure the run
