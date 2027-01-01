@@ -17,6 +17,8 @@ project root. Make changes only to the development documents during setup.
      Keep manual mode unless the user explicitly chooses otherwise.
    - Which checks must pass locally, which belong to CI, what requires the
      user's own trial, and what resources or operations are off limits?
+   - What must no agent ever do here? Record the answer word for word as
+     the safety rules in project.md.
    Ask follow-ups only where the answer affects setup. Keep useful findings
    even when a choice is still open.
 
@@ -25,7 +27,9 @@ project root. Make changes only to the development documents during setup.
    expected results, time limits and any extra checks triggered by specific
    changes. Record any builder and reviewer model preferences separately.
    Use the tool default for each role without a preference. Keep one
-   authority for the check policy here. Leave unknowns explicit. Do not
+   authority for the check policy here. Look at docs/development/tools and
+   record which scripts suit this project and the options they need.
+   Propose removing the ones that do not. Leave unknowns explicit. Do not
    assume a tool, a remote, a paid service or a test suite.
 
 4. Map the important paths and constraints in source-map.md. Establish the
@@ -35,6 +39,10 @@ project root. Make changes only to the development documents during setup.
    original snapshot and append material changes. For an empty project,
    record the empty starting point and propose the first runnable check.
 
-5. Report the files changed, choices made, checks run and any open questions.
+5. If .claude/agents/package-builder.md exists, check that the agent
+   definitions and .claude/hooks/guard.py fit this project. Propose their
+   models, private files and other changes. Edit them only when I agree.
+
+6. Report the files changed, choices made, checks run and any open questions.
    Give me a one-line message to start planning the first or next step.
    End here. Do not build, stage, commit, push or install anything.

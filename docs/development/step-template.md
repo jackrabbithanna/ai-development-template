@@ -50,9 +50,9 @@ _Use the [size criteria](README.md#package-sizes) to estimate every WP as S, M o
 **Prove** — Cases to write, named check triggers and broader coverage left to others.  
 **Done when** — A runnable command or reproducible action with its expected result.
 
-**Review focus** — For L, explain the risk, why the work stays together and what the independent reviewer should check. For S or M, note any reason to request an extra review.
+**Review focus** — For L, explain the risk, why the work stays together, its two halves if one builder may not manage it, and what the independent reviewer should check. For S or M, note any reason to request an extra review.
 
-**As built** — Record the date, revision or snapshot, meaningful differences, any split and results by part, reviews performed, findings and fixes, and a reference to the verification record.
+**As built** — At most about 25 lines. Record the date, revision or snapshot, meaningful differences, any split and results by part, reviews performed, findings and fixes, and a reference to the verification record.
 
 ### WP-02
 
@@ -76,4 +76,13 @@ List deferred work, known risks and any candidates for [later steps](package-pro
 
 ## Handoff
 
-Keep this current. Record the last run's date and scope, relevant local changes, outstanding CI or user checks, blockers, and the exact next action. At closure record the integrated result and any remaining limitations.
+Keep this current and rewrite it whole instead of adding to it. The next session reads it first and may know nothing else. [How to save your place](lead-prompt.md#save-your-place).
+
+- **Where we are** — Date, branch, last revision and its CI result, packages done.
+- **The tree** — Clean, or what is uncommitted by package, what was checked on it and what was not.
+- **Next** — The exact next action, then what follows. For unfinished work give the paths of its brief, diff, review and remaining fixes.
+- **Read for it** — Page sections and source functions.
+- **Waiting for the user** — Links to [open points](open-points.md), trials and checkpoints.
+- **Not confirmed** — Anything believed but not checked.
+
+At closure record the integrated result and any remaining limitations.

@@ -95,4 +95,9 @@ A persistent preference is a possible later step. It would change the behavior o
 
 ## Handoff
 
-2026-03-06. WP-01 and WP-03 are unstaged in the same checkout. Keep both changes. Awaiting the user's observations at A. If accepted, record the answer and resume with **Build step 1, WP-02 only, then stop.**
+- **Where we are** — 2026-03-06. Manual Git mode, no CI. WP-01 and WP-03 are done.
+- **The tree** — Both packages are unstaged in the same checkout. Keep both. Their own tests passed after the last edit. The full suite has not run since WP-01 began.
+- **Next** — Record the user's observations at A. If accepted, resume with **Build step 1, WP-02 only, then stop.**
+- **Read for it** — WP-02 above, `docs/cli.md` and the store fixture in `tests/test_examples.py`.
+- **Waiting for the user** — Stop and look A.
+- **Not confirmed** — Whether any existing script reads the text of `list --help`.

@@ -10,9 +10,15 @@ From this directory, run the installer with the root of a new or existing projec
 ./setup.sh "$HOME/Projects/my-project"
 ```
 
-It creates the project directory if needed and copies [docs/development](docs/development/) into it. It refuses to replace an existing plan, even an empty directory. It requires a POSIX shell and standard file utilities. You can also copy the folder by hand to `docs/development/` in the target project. Keep this original clean for the next project.
+It creates the project directory if needed and copies [docs/development](docs/development/) into it. It refuses to replace an existing plan, even an empty directory. It requires a POSIX shell and standard file utilities. The optional [scripts](docs/development/tools/README.md) need Python 3. You can also copy the folder by hand to `docs/development/` in the target project. Keep this original clean for the next project.
 
 The installer leaves Git alone. **Commits and pushes are off by default.** During setup, choose manual changes, one local commit per package, or a commit and push per package. Choose separately how the plan files are tracked.
+
+**Using Claude Code?** Add [agent definitions and a guard hook](claude-code/README.md) to the project's `.claude` folder.
+
+```sh
+./setup.sh --claude-code "$HOME/Projects/my-project"
+```
 
 ## Three messages to get started
 
@@ -57,14 +63,25 @@ Replace the sample values with yours. Set `Builder model` and `Reviewer model` i
 
 For a range, write `Step 1, WP-01 through WP-03. Then stop.` For an entire step, write `Build step 1 through its next stop and look, or to completion if there is no stop.`
 
+## After a few steps, improve the process
+
+Start a separate session and send it this message.
+
+```text
+Follow docs/development/process-review-prompt.txt to review how step 1 was built.
+```
+
+The [process review](docs/development/process-review-prompt.txt) measures where the time went, recommends a few changes with evidence and waits for your choice.
+
 ## Recommended first run
 
 Start with something you can try after one or two packages. Put a **stop and look** there so your feedback can change the rest of the plan. The [worked example](docs/development/example.md) shows a package inserted out of numerical order, a review finding and a pause before the final check.
 
 - Keep IDs stable. Table order decides what gets built next.
-- Keep package status and the handoff on the step page. The [index](docs/development/README.md) links steps, the [baseline](docs/development/baseline.md) records evidence and the [source map](docs/development/source-map.md) explains where to work.
+- Keep package status and the handoff on the step page. The [index](docs/development/README.md) links steps, the [baseline](docs/development/baseline.md) records evidence and the [source map](docs/development/source-map.md) explains where to work. Questions that come up during a build wait for you in [open points](docs/development/open-points.md).
 - Keep project-specific permissions, commands and CI rules in [project.md](docs/development/project.md). Only the step and scope need to change between routine build requests.
-- The planner [estimates every package](docs/development/README.md#package-sizes) as S, M or L. The [lead](docs/development/lead-prompt.md) reviews every change and can request a fresh read-only review for S and M. L always gets an independent review, even when the lead splits it into two working parts.
+- The planner [estimates every package](docs/development/README.md#package-sizes) as S, M or L. The [lead](docs/development/lead-prompt.md) reviews every change and can request a fresh read-only review for S and M. L always gets an independent review, even when the lead splits it into two working parts. So do [sensitive changes](docs/development/project.md#people-and-agents) of any size.
+- Stop refining a plan when a review round finds only wording or small details. The lead has the plan compared with the source again just before each large package.
 - If the tool cannot launch agents, use separate sessions for the builder and any independent reviewer. Relay their reports to the lead.
 
 Everything needed after installation lives in the copied folder. There is no runtime dependency on this directory.
@@ -87,3 +104,7 @@ Don't expect the starter prompts to be final, modify these as needed for your pa
 
 Recursive self improvement in development process will accelerate your work.
 
+
+## License
+
+[MIT](LICENSE)

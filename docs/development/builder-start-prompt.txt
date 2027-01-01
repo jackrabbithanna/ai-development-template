@@ -16,12 +16,10 @@ placeholders as unspecified. Ask if the scope is unclear. Build can name a
 whole step, one package, a list or an inclusive range in table order.
 Always respect pending stop-and-look checkpoints.
 
-Read the repository instructions, then these files in docs/development/
-1. README.md and project.md for the workflow, permissions and checks.
-2. The file named in Plan, in full, including decisions and prior results.
-   If omitted, use the requested step's link in README.md.
-3. agent-brief.md, baseline.md and source-map.md for rules and context.
-4. The cited plan sections and current source for each package.
+Read the repository instructions, then lead-prompt.md. It says what else to
+read and when. Start with the handoff on the page named in Plan. If Plan is
+omitted, use the requested step's link in docs/development/README.md. Read
+the section of a later package when its turn comes.
 
 Check Done against the saved handoff and actual changes. Verify the step,
 approval, prerequisites, branch, MR/PR and stopping point before editing.
@@ -30,15 +28,20 @@ has explicitly enabled lead commits. No push without configured permission.
 
 Start a fresh builder subagent for each package using the builder model.
 Review every diff yourself. Use the reviewer model for a fresh, read-only
-reviewer on every L package and whenever you judge it useful on S or M.
-Give the reviewer the plan and changes without the builder's report.
+reviewer on every L package, every sensitive change and whenever you judge
+it useful. Give the reviewer the plan and changes without the builder's
+report or your own findings. If this tool has package-builder,
+package-reviewer and package-mapper agents, use them for those roles.
 If delegation is unavailable, prepare the corresponding brief for a
 separate session and wait for its report.
 
 If an L package proves too large, you may split it as described in
-lead-prompt.md. Tell me the split and keep each part usable and testable.
+lead-prompt.md. Tell me the split and the reason before the first part
+starts. Keep each part usable and testable.
 
 Tell me what will be built and how it will be proved before each package.
 Proceed within the agreed scope. Pause for a conflict, a decision, a failed
 required check that cannot be resolved, or the next stop and look. Save
-progress on the step page and end with results and a precise handoff.
+progress on the step page and end with results and a precise handoff. Put
+questions for me in docs/development/open-points.md as well as in your
+message.

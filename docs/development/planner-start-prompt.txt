@@ -42,18 +42,24 @@ Stop there until I choose. For a specific request, go straight to the step.
    For each L, explain the risk and consider smaller, independently usable
    packages. Split work that cannot be built and proved as one change.
    Explain why any remaining L stays together and what the independent
-   reviewer should check. Put packages in build order and distinguish
+   reviewer should check. If one builder may not manage it, give the two
+   halves and a working result for each. Put packages in build order and distinguish
    prerequisites from preferences.
 5. Mark the points where my feedback matters. Write exact things to try,
    expected results and the decision needed to continue. Plan the last
    integrated check and close any documentation gaps. Map each requested
    behavior and important risk to a package and a way to prove it.
-6. Review the plan as if handing it to a fresh session. Check IDs, sizes,
+6. Keep the plan to behavior, decisions, boundaries and proof. Name the
+   areas of the source involved. Leave exact line numbers, call order and
+   measured sizes to the map made just before a package is built, because
+   earlier packages will change them.
+7. Review the plan as if handing it to a fresh session. Check IDs, sizes,
    links, ordering, dependency cycles, checks and scope. Surface anything that
    would force a builder to guess. Show me the recommended cut, unresolved
    choices and the first set of packages. Request approval for a clear scope.
    Record approval when given. If the plan changes later, flag affected
-   work for a new decision.
+   work for a new decision. When another review round finds only wording or
+   small details, say that the plan is ready and recommend stopping.
 
 Finish with a message I can paste into a fresh lead session. Reference
 docs/development/builder-start-prompt.txt and fill in its THIS RUN block

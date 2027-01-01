@@ -15,3 +15,17 @@ Append concise evidence for each package and any later CI or integration result.
 
 | Date and WP or run | Revision or working snapshot | Commands, triggers and results | Failures, fixes or outstanding checks |
 | --- | --- | --- | --- |
+
+## Package times
+
+One row per package or part, in minutes. The [lead](lead-prompt.md#measure-the-run) fills it in and the [process review](process-review-prompt.txt) reads it.
+
+| WP | Build | Review | Fixes | Lead checks | Serious findings | CI passed first time |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## Seen once
+
+Failures that passed on a later run with no related change. Record the test, the symptom, where it ran and the date. A second sighting makes it a known fault to investigate.
+
+| Test and symptom | Where and when |
+| --- | --- |

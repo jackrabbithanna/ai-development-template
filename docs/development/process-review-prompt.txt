@@ -1,0 +1,40 @@
+Review how this project is being built and recommend improvements to the
+process. Use the sessions, steps or concerns I name, or the latest step.
+Start read-only. Do not edit, build, stage, commit or push.
+
+Read docs/development/README.md, project.md, lead-prompt.md, agent-brief.md
+and the package times in baseline.md. Then look at what happened in practice.
+
+1. Measure before you judge. In Claude Code run
+   python3 docs/development/tools/session_report.py --list and then a report
+   for each relevant session. Otherwise use the recorded times, commit dates
+   and CI history. State what each figure counts. Session logs can hold the
+   same record more than once, so remove duplicates before you add them up.
+   Discard a figure you cannot explain.
+
+2. Look for the largest costs and their causes.
+   - How is the time divided among building, review, fixes, lead checks and
+     waiting?
+   - How much did the lead and builders read before their first useful
+     action? How often was a context summarized, and what was read again?
+   - Which checks were run more than once on unchanged code?
+   - What did CI find? Could a quick local check have found it?
+   - What did each review find, and was that worth its time and cost?
+   - Where do two pages give the same rule, or different ones?
+   - Which briefs, records and pages keep growing?
+   - Which decisions wait for me? Which scripts and notes exist only in a
+     temporary folder?
+
+3. Ask the lead for its own view if that session is still open. Check its
+   account against the evidence.
+
+4. Recommend at most five changes, the most valuable first. For each give
+   the evidence, the expected gain, what it could make worse and how we will
+   know whether it worked. Say what is working and should stay. Keep fixed
+   safety rules and required reviews unless I ask about them.
+
+Stop there until I choose. Then edit the page that owns each rule and remove
+other copies. Try a new script or automatic check on past failures and past
+good work before we depend on it. Add a dated row to "Process decisions" in
+docs/development/README.md. If a lead session is running, tell me whether it
+should save its place and restart to pick up the changes.
